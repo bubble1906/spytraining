@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Agent Spy Training — Master the Digital World</title>
+<meta name="description" content="An interactive classroom lesson on password safety and online awareness for kids, with a teacher presentation mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0D1A;
+    --bg-2:#12122a;
+    --green:#39FF14;
+    --blue:#00F0FF;
+    --purple:#B026FF;
+    --red:#FF3131;
+    --gold:#FFD700;
+    --ink:#e8e8f5;
+    --dim:#8b8ba8;
+    --card:#15152e;
+    --card-line: rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.stamp,.nav-brand,.badge-txt,.slide-title{font-family:'Orbitron',sans-serif;}
+  .fun{font-family:'Comic Neue',cursive;}
+  a{color:inherit;}
+  button{ font-family:'Poppins',sans-serif; }
+  :focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--blue); color:#001; padding:10px 16px;
+    z-index:1000; border-radius:0 0 8px 0;
+  }
+  .skip-link:focus{ left:0; }
+
+  /* background texture */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-2;
+    background-image:
+      linear-gradient(rgba(57,255,20,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  }
+  .bg-glow{
+    position:fixed; inset:0; z-index:-3;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(176,38,255,0.15), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(0,240,255,0.12), transparent 40%),
+      var(--bg);
+  }
+  /* floating ambient spy icons drifting across the whole page */
+  #floaty-layer{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .floaty-icon{
+    position:absolute; font-size:1.6rem; opacity:0.16; filter:grayscale(0.1);
+    animation-name: floaty-drift; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes floaty-drift{
+    0%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-40px) rotate(12deg); }
+    100%{ transform:translateY(0) rotate(0deg); }
+  }
+  #matrix-canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0.22; }
+
+  /* generic scroll reveal */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal-pop{ opacity:0; transform:scale(0.85); transition:opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .reveal-pop.in-view{ opacity:1; transform:scale(1); }
+
+  #confetti-layer{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+  .confetti-piece{
+    position:absolute; top:-20px; width:9px; height:14px; opacity:0.95;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform:translateY(105vh) rotate(540deg); opacity:0; }
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 20px;
+    background:rgba(13,13,26,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--card-line);
+    flex-wrap:wrap;
+  }
+  .nav-brand{color:var(--green); font-weight:700; font-size:1rem; letter-spacing:1px; display:flex; align-items:center; gap:8px; white-space:nowrap;}
+  .nav-links{display:flex; gap:6px; flex-wrap:wrap;}
+  .nav-links a{
+    color:var(--dim); text-decoration:none; font-size:0.72rem; font-weight:600;
+    padding:7px 10px; border-radius:20px; letter-spacing:0.5px;
+    transition:all .2s;
+    border:1px solid transparent;
+  }
+  .nav-links a:hover{ color:var(--blue); border-color:var(--blue); }
+  .nav-right{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  #spy-points{
+    color:var(--gold); font-size:0.78rem; font-weight:700; white-space:nowrap;
+    border:1px solid rgba(255,215,0,0.4); padding:6px 12px; border-radius:20px;
+    background:rgba(255,215,0,0.06);
+  }
+  .mode-btn{
+    background:transparent; border:1px solid var(--purple); color:var(--purple);
+    font-size:0.74rem; font-weight:700; padding:7px 14px; border-radius:20px; cursor:pointer;
+    letter-spacing:0.5px; transition:all .2s;
+  }
+  .mode-btn:hover{ background:rgba(176,38,255,0.12); }
+  .mode-btn.active{ background:var(--purple); color:#0a0018; }
+  .reset-btn{
+    background:transparent; border:1px solid var(--red); color:var(--red);
+    font-size:0.7rem; font-weight:700; padding:6px 12px; border-radius:20px; cursor:pointer;
+  }
+  #progress-track{
+    position:fixed; top:0; left:0; height:3px; z-index:101; background:linear-gradient(90deg,var(--green),var(--blue),var(--purple));
+    width:0%; transition:width .2s;
+  }
+
+  section{ padding:90px 20px 60px; max-width:1000px; margin:0 auto; position:relative; scroll-margin-top:70px;}
+
+  .eyebrow{
+    display:inline-block; color:var(--purple); font-weight:700; font-size:0.75rem;
+    letter-spacing:3px; text-transform:uppercase; margin-bottom:10px;
+    border-left:3px solid var(--purple); padding-left:10px;
+  }
+  h2{ font-size:clamp(1.6rem,4vw,2.4rem); margin:0 0 26px; color:var(--ink); }
+  h2 .accent{color:var(--green);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding-top:70px;
+    position:relative; overflow:hidden;
+  }
+  .hero > *:not(#matrix-canvas){ position:relative; z-index:1; }
+  .classified{
+    font-size:0.8rem; color:var(--gold); letter-spacing:4px; font-weight:700;
+    border:1px solid var(--gold); padding:6px 16px; border-radius:4px; margin-bottom:22px;
+    animation:flicker 3s infinite;
+  }
+  @keyframes flicker{ 0%,100%{opacity:1;} 92%{opacity:1;} 94%{opacity:0.4;} 96%{opacity:1;}}
+  .hero h1{
+    font-size:clamp(2.2rem,7vw,4.2rem); line-height:1.05; margin:0;
+    color:var(--ink); text-shadow:0 0 30px rgba(57,255,20,0.35);
+  }
+  .hero h1 span{ color:var(--green); }
+  .hero p.tag{
+    color:var(--dim); font-size:1.05rem; max-width:560px; margin:22px auto 8px;
+    font-family:'Comic Neue',cursive; font-weight:700;
+  }
+  .stamp{
+    display:inline-block; margin-top:34px; padding:14px 30px; border:4px solid var(--red);
+    color:var(--red); font-weight:900; font-size:1.3rem; letter-spacing:3px;
+    transform:rotate(-6deg); border-radius:6px;
+    box-shadow:0 0 25px rgba(255,49,49,0.25);
+  }
+  .name-gate{
+    margin-top:32px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center;
+  }
+  .name-gate input{
+    padding:14px 18px; border-radius:24px; border:1px solid var(--card-line); background:#0a0a18;
+    color:var(--ink); font-size:0.95rem; min-width:220px; outline:none;
+  }
+  .name-gate input:focus{ border-color:var(--green); }
+  .welcome-back{ color:var(--green); font-family:'Comic Neue',cursive; font-weight:700; margin-top:14px; min-height:20px; }
+  .cta-btn{
+    background:linear-gradient(135deg,var(--green),var(--blue));
+    color:#04170a; border:none; padding:15px 30px; font-weight:700; font-size:0.95rem;
+    border-radius:40px; cursor:pointer; letter-spacing:1px;
+    box-shadow:0 0 30px rgba(57,255,20,0.35);
+    transition:transform .15s;
+  }
+  .cta-btn:hover{ transform:scale(1.05); }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
+  .cta-btn.ghost{
+    background:transparent; color:var(--blue); border:1px solid var(--blue); box-shadow:none;
+  }
+  .mascots{ display:flex; gap:26px; margin-top:44px; font-size:2.6rem; }
+  .mascots span{ animation:bob 2.4s ease-in-out infinite; display:inline-block; cursor:pointer; }
+  .mascots span:hover{ animation:none; transform:scale(1.3) rotate(-8deg); transition:transform .2s; }
+  .mascots span:nth-child(2){ animation-delay:.3s;}
+  .mascots span:nth-child(3){ animation-delay:.6s;}
+  @keyframes bob{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-10px) rotate(6deg);} }
+  .mission-card .icon{ transition:transform .25s; display:inline-block; }
+  .mission-card:hover .icon{ transform:scale(1.3) rotate(-10deg); }
+
+  /* MISSION CARDS */
+  .mission-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .mission-card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:22px;
+    position:relative; overflow:hidden; transition:transform .2s, border-color .2s;
+  }
+  .mission-card:hover{ transform:translateY(-4px); border-color:var(--blue); }
+  .mission-card .num{ color:var(--purple); font-weight:700; font-size:0.75rem; letter-spacing:2px;}
+  .mission-card .icon{ font-size:1.8rem; margin:10px 0;}
+  .mission-card p{ margin:0; color:var(--ink); font-size:0.95rem; line-height:1.4;}
+  .mission-card .status{ font-size:0.7rem; color:var(--dim); margin-top:10px; }
+  .mission-card.done{ border-color:var(--green); }
+  .mission-card.done .status{ color:var(--green); }
+  .walk-strip{ position:relative; height:50px; margin:-10px 0 30px; overflow:hidden; }
+  .walker{ position:absolute; top:0; font-size:1.8rem; animation:walk-across linear infinite; }
+  @keyframes walk-across{ from{ transform:translateX(-10vw) scaleX(1);} 49%{transform:translateX(60vw) scaleX(1);} 50%{transform:translateX(60vw) scaleX(-1);} to{ transform:translateX(-10vw) scaleX(-1);} }
+
+  /* GADGETS */
+  .gadget-row{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:640px){ .gadget-row{ grid-template-columns:1fr; } }
+  .gadget-card{
+    background:radial-gradient(circle at 50% 0%, rgba(0,240,255,0.08), transparent 60%), var(--card);
+    border:1px solid var(--card-line); border-radius:16px; padding:28px; text-align:center;
+  }
+  .gadget-shield{
+    width:120px; height:120px; margin:0 auto 16px; border-radius:50%; position:relative;
+    border:2px solid var(--blue); display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem; box-shadow:0 0 40px rgba(0,240,255,0.25), inset 0 0 20px rgba(0,240,255,0.15);
+    animation:shieldpulse 3s ease-in-out infinite;
+  }
+  @keyframes shieldpulse{ 0%,100%{box-shadow:0 0 40px rgba(0,240,255,0.25), inset 0 0 20px rgba(0,240,255,0.15);} 50%{box-shadow:0 0 60px rgba(0,240,255,0.45), inset 0 0 30px rgba(0,240,255,0.25);} }
+  .bug{
+    position:absolute; font-size:1.3rem; animation:bug-bounce 2.6s ease-in-out infinite;
+  }
+  .bug1{ top:-6px; left:-18px; animation-delay:0s; }
+  .bug2{ bottom:-4px; right:-20px; animation-delay:.8s; }
+  .bug3{ top:40%; right:-26px; animation-delay:1.5s; }
+  @keyframes bug-bounce{
+    0%,100%{ transform:translate(0,0) rotate(0deg); }
+    30%{ transform:translate(-14px,-16px) rotate(-30deg); }
+    60%{ transform:translate(10px,10px) rotate(20deg); }
+  }
+  .guard-row{ display:flex; justify-content:center; gap:22px; margin:6px 0 4px; font-size:1.8rem; }
+  .guard{ animation:guard-salute 2.2s ease-in-out infinite; display:inline-block; }
+  .guard:nth-child(2){ animation-delay:.5s; }
+  @keyframes guard-salute{
+    0%,100%{ transform:rotate(0deg); }
+    15%{ transform:rotate(-14deg); }
+    30%{ transform:rotate(0deg); }
+  }
+  .gadget-card ul{ text-align:left; list-style:none; padding:0; margin:16px 0 0; font-size:0.9rem; color:var(--dim);}
+  .gadget-card li{ margin-bottom:8px; }
+  .gadget-card li::before{ content:"✅ "; }
+
+  /* PASSWORD VAULT — signature interactive */
+  .vault-wrap{
+    background:var(--card); border:1px solid var(--card-line); border-radius:20px; padding:32px;
+    position:relative; overflow:hidden;
+  }
+  .vault-wrap::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(120deg, transparent 40%, rgba(176,38,255,0.06) 50%, transparent 60%);
+  }
+  .keyhole{ position:absolute; font-size:1.6rem; opacity:0.5; animation:wink 3.5s ease-in-out infinite; }
+  .k1{ top:18px; right:60px; }
+  .k2{ top:70px; right:20px; animation-delay:1.2s; }
+  @keyframes wink{ 0%,85%,100%{ transform:scaleY(1); opacity:0.5; } 90%{ transform:scaleY(0.1); opacity:0.9; } }
+  .vault-input{
+    width:100%; padding:16px 18px; font-size:1.1rem; border-radius:10px;
+    background:#0a0a18; border:2px solid var(--card-line); color:var(--ink);
+    font-family:'Orbitron',monospace; letter-spacing:2px; outline:none;
+    transition:border-color .2s;
+  }
+  .vault-input:focus{ border-color:var(--blue); }
+  .meter-track{ height:14px; border-radius:8px; background:#0a0a18; margin:18px 0 6px; overflow:hidden; border:1px solid var(--card-line);}
+  .meter-fill{ height:100%; width:0%; border-radius:8px; transition:width .3s, background .3s; }
+  .meter-label{ font-weight:700; font-size:0.95rem; letter-spacing:1px; }
+  .vault-scene{
+    margin-top:26px; display:flex; align-items:center; justify-content:center; gap:26px;
+    min-height:120px; font-size:3rem; position:relative;
+  }
+  .vault-door{ transition:transform .4s; }
+  .glitch-guy{ transition:transform .4s; font-size:2.6rem; }
+  .vault-msg{ font-family:'Comic Neue',cursive; font-weight:700; text-align:center; margin-top:14px; min-height:26px; }
+  .checklist{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .chip{
+    font-size:0.78rem; padding:6px 12px; border-radius:20px; border:1px solid var(--card-line); color:var(--dim);
+    transition:all .2s;
+  }
+  .chip.on{ border-color:var(--green); color:var(--green); background:rgba(57,255,20,0.08);}
+  .crack-time{ font-size:0.82rem; color:var(--dim); margin-top:14px; }
+  .crack-time b{ color:var(--blue); }
+
+  /* TRAP GAME */
+  #traps{ position:relative; }
+  .web-decor{
+    position:absolute; top:20px; right:0; font-size:5rem; opacity:0.08; pointer-events:none;
+    transform:rotate(12deg);
+  }
+  .scanner{
+    display:flex; align-items:center; gap:10px; margin-bottom:14px; color:var(--dim); font-size:0.85rem;
+  }
+  .scanner .glass{ font-size:1.4rem; animation:scan-move 4s ease-in-out infinite; }
+  @keyframes scan-move{ 0%,100%{ transform:translateX(0) rotate(0deg);} 50%{ transform:translateX(220px) rotate(15deg);} }
+  .dangling-chip{
+    position:absolute; top:-6px; left:8px; font-size:1.8rem; transform-origin:top center;
+    animation:swing 3s ease-in-out infinite;
+  }
+  @keyframes swing{ 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(8deg);} }
+  .trap-timer-bar{
+    height:8px; border-radius:6px; background:#0a0a18; overflow:hidden; margin-bottom:18px; border:1px solid var(--card-line);
+  }
+  .trap-timer-fill{ height:100%; width:100%; background:var(--gold); transition:width 1s linear; }
+  .trap-game{ display:flex; flex-direction:column; gap:16px; }
+  .trap-msg-card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:20px 22px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    transition:border-color .2s;
+  }
+  .trap-msg-card p{ margin:0; font-size:0.98rem; flex:1; min-width:200px;}
+  .trap-btns{ display:flex; gap:8px; align-items:center; }
+  .trap-btns button{
+    border:none; border-radius:20px; padding:9px 16px; font-weight:700; font-size:0.82rem; cursor:pointer;
+    transition:transform .15s;
+  }
+  .trap-btns button:hover{ transform:scale(1.06); }
+  .btn-treasure{ background:rgba(57,255,20,0.15); color:var(--green); border:1px solid var(--green) !important;}
+  .btn-trap{ background:rgba(255,49,49,0.15); color:var(--red); border:1px solid var(--red) !important;}
+  .result-tag{ font-size:0.78rem; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:12px; }
+  .result-correct{ color:var(--green); background:rgba(57,255,20,0.12);}
+  .result-wrong{ color:var(--red); background:rgba(255,49,49,0.12);}
+  .trap-explain{ width:100%; font-size:0.82rem; color:var(--dim); margin-top:8px; font-family:'Comic Neue',cursive; }
+  #trap-summary{ display:none; text-align:center; margin-top:18px; font-weight:700; color:var(--gold); }
+
+  /* GOLDEN RULES */
+  .medal-wrap{ text-align:center; margin-bottom:22px; }
+  .medal{
+    display:inline-block; font-size:3.2rem; animation:medal-spin 6s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(255,215,0,0.5));
+  }
+  @keyframes medal-spin{ from{ transform:rotateY(0deg);} to{ transform:rotateY(360deg);} }
+  .rules-list{ display:flex; flex-direction:column; gap:12px; }
+  .rule-item{
+    display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--card-line);
+    border-radius:12px; padding:16px 20px;
+  }
+  .rule-num{
+    width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--gold),#b8860b);
+    color:#1a1400; display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0;
+  }
+  .rule-item p{ margin:0; font-size:0.95rem; }
+
+  /* QUIZ */
+  .quiz-card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:16px; padding:26px; margin-bottom:20px;
+  }
+  .quiz-q{ font-weight:700; margin-bottom:14px; font-size:1.02rem; }
+  .quiz-opts{ display:grid; gap:10px; }
+  .quiz-opt{
+    text-align:left; background:#0a0a18; border:1px solid var(--card-line); color:var(--ink);
+    padding:12px 16px; border-radius:10px; cursor:pointer; font-size:0.92rem; font-family:'Poppins',sans-serif;
+    transition:all .2s;
+  }
+  .quiz-opt:hover{ border-color:var(--blue); transform:translateX(4px); }
+  .quiz-opt.correct{ border-color:var(--green); background:rgba(57,255,20,0.1); color:var(--green); }
+  .quiz-opt.incorrect{ border-color:var(--red); background:rgba(255,49,49,0.1); color:var(--red); }
+  .quiz-feedback{ margin-top:12px; font-family:'Comic Neue',cursive; font-weight:700; font-size:0.9rem; min-height:20px;}
+  #quiz-final{ text-align:center; font-size:1.1rem; font-weight:700; color:var(--gold); display:none; padding:20px; background:var(--card); border-radius:14px; border:1px solid var(--gold); }
+
+  /* LEADERBOARD */
+  .leaderboard-form{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .leaderboard-form input{
+    padding:12px 16px; border-radius:10px; border:1px solid var(--card-line); background:#0a0a18; color:var(--ink);
+    font-size:0.9rem; outline:none;
+  }
+  .leaderboard-form input:focus{ border-color:var(--purple); }
+  .leaderboard-form button{
+    background:var(--purple); color:#0a0018; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  table.lb-table{ width:100%; border-collapse:collapse; }
+  table.lb-table th, table.lb-table td{ text-align:left; padding:10px 14px; border-bottom:1px solid var(--card-line); font-size:0.9rem; }
+  table.lb-table th{ color:var(--dim); font-size:0.75rem; letter-spacing:1px; text-transform:uppercase; }
+  table.lb-table tr:first-child td{ color:var(--gold); font-weight:700; }
+  .lb-empty{ color:var(--dim); font-size:0.9rem; font-family:'Comic Neue',cursive; }
+
+  /* CERTIFICATE */
+  .cert-form{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px; }
+  .cert-form input{
+    flex:1; min-width:220px; padding:14px 16px; border-radius:10px; border:1px solid var(--card-line);
+    background:#0a0a18; color:var(--ink); font-size:1rem; font-family:'Poppins',sans-serif; outline:none;
+  }
+  .cert-form input:focus{ border-color:var(--gold); }
+  .cert-form button{
+    background:linear-gradient(135deg,var(--gold),#b8860b); color:#1a1400; border:none;
+    padding:14px 26px; border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  .certificate{
+    border:3px solid var(--gold); border-radius:16px; padding:40px 30px; text-align:center;
+    background:radial-gradient(ellipse at top, rgba(255,215,0,0.08), transparent 60%), #0f0f22;
+    position:relative;
+  }
+  .certificate::before, .certificate::after{
+    content:"🕵️"; position:absolute; top:16px; font-size:1.6rem;
+  }
+  .certificate::before{ left:20px; }
+  .certificate::after{ right:20px; }
+  .cert-badge{ font-size:2.4rem; margin-bottom:10px; display:inline-block; animation:badge-pulse 2s ease-in-out infinite; }
+  @keyframes badge-pulse{ 0%,100%{ transform:scale(1); filter:drop-shadow(0 0 6px rgba(255,215,0,0.4)); } 50%{ transform:scale(1.15); filter:drop-shadow(0 0 20px rgba(255,215,0,0.8)); } }
+  .cert-title{ letter-spacing:3px; color:var(--gold); font-size:0.85rem; font-weight:700; margin-bottom:18px;}
+  .cert-name{ font-size:clamp(1.6rem,4vw,2.4rem); color:var(--ink); margin:8px 0 18px; font-family:'Orbitron',sans-serif; }
+  .cert-body{ color:var(--dim); max-width:480px; margin:0 auto; line-height:1.6; }
+  .cert-stats{ display:flex; justify-content:center; gap:26px; margin-top:18px; flex-wrap:wrap; }
+  .cert-stats div{ font-size:0.8rem; color:var(--dim); }
+  .cert-stats b{ display:block; color:var(--green); font-size:1.1rem; }
+  .cert-sign{ margin-top:26px; color:var(--green); font-weight:700; letter-spacing:1px; font-size:0.9rem;}
+  .cert-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .print-btn{
+    background:transparent; border:1px solid var(--blue); color:var(--blue);
+    padding:10px 22px; border-radius:20px; cursor:pointer; font-weight:700;
+  }
+  .print-btn.gold{ border-color:var(--gold); color:var(--gold); }
+
+  footer{ text-align:center; padding:40px 20px 60px; color:var(--dim); font-size:0.85rem; }
+  footer .fun{ color:var(--purple); }
+
+  /* PRESENTATION MODE */
+  #presentation-view{
+    display:none; position:fixed; inset:0; z-index:200; background:var(--bg);
+    flex-direction:column; padding-top:0;
+  }
+  .present-stage{
+    flex:1; display:flex; align-items:center; justify-content:center; padding:60px 40px 20px;
+    text-align:center; position:relative;
+  }
+  .present-inner{ max-width:820px; }
+  .slide-eyebrow{ color:var(--gold); letter-spacing:3px; font-size:0.75rem; font-weight:700; margin-bottom:14px;}
+  .slide-title{ font-size:clamp(1.6rem,5vw,3rem); color:var(--ink); margin:0 0 24px; text-shadow:0 0 24px rgba(57,255,20,0.25);}
+  .slide-icon{ font-size:3rem; margin-bottom:16px; }
+  .slide-bullets{ list-style:none; padding:0; margin:0 auto; max-width:640px; text-align:left; }
+  .slide-bullets li{
+    background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:14px 18px;
+    margin-bottom:10px; font-size:1rem; opacity:0; transform:translateY(10px);
+    animation:bullet-in .4s forwards;
+  }
+  @keyframes bullet-in{ to{ opacity:1; transform:translateY(0);} }
+  .present-bar{
+    display:flex; align-items:center; justify-content:space-between; padding:14px 24px;
+    border-top:1px solid var(--card-line); background:rgba(13,13,26,0.9); flex-wrap:wrap; gap:10px;
+  }
+  .present-controls{ display:flex; gap:8px; align-items:center; }
+  .present-controls button{
+    background:var(--card); border:1px solid var(--card-line); color:var(--ink); padding:10px 16px;
+    border-radius:10px; cursor:pointer; font-weight:700; font-size:0.85rem;
+  }
+  .present-controls button:hover{ border-color:var(--blue); }
+  #slide-counter{ color:var(--dim); font-size:0.85rem; font-weight:700; }
+  .notes-panel{
+    position:absolute; bottom:70px; left:20px; right:20px; max-width:820px; margin:0 auto;
+    background:rgba(255,215,0,0.07); border:1px solid var(--gold); border-radius:12px; padding:16px 20px;
+    font-size:0.88rem; color:var(--gold); font-family:'Comic Neue',cursive; display:none; text-align:left;
+    max-height:26vh; overflow-y:auto;
+  }
+  .notes-panel.show{ display:block; }
+  .slide-dots{ display:flex; gap:5px; flex-wrap:wrap; max-width:200px; }
+  .slide-dot{ width:7px; height:7px; border-radius:50%; background:var(--card-line); cursor:pointer; }
+  .slide-dot.active{ background:var(--green); }
+
+  /* ============ SLIDE VISUAL SCENES (Teach/Present mode) ============ */
+  .slide-visual{ position:relative; height:140px; margin:0 auto 20px; display:flex; align-items:center; justify-content:center; }
+  @keyframes vs-pop{ 0%{ opacity:0; transform:translateY(16px) scale(0.6);} 100%{ opacity:1; transform:translateY(0) scale(1);} }
+  @keyframes vs-spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  @keyframes vs-orbit{ from{transform:rotate(0deg) translateX(56px) rotate(0deg);} to{transform:rotate(360deg) translateX(56px) rotate(-360deg);} }
+  @keyframes vs-ping{ 0%{ box-shadow:0 0 0 0 rgba(57,255,20,0.5);} 100%{ box-shadow:0 0 0 40px rgba(57,255,20,0);} }
+  @keyframes vs-pingred{ 0%{ box-shadow:0 0 0 0 rgba(255,49,49,0.5);} 100%{ box-shadow:0 0 0 40px rgba(255,49,49,0);} }
+  @keyframes vs-shake{ 0%,100%{ transform:translateX(0) rotate(0deg);} 20%{transform:translateX(-6px) rotate(-6deg);} 40%{transform:translateX(6px) rotate(6deg);} 60%{transform:translateX(-4px) rotate(-4deg);} 80%{transform:translateX(4px) rotate(4deg);} }
+  @keyframes vs-sway{ 0%,100%{transform:rotate(-6deg);} 50%{transform:rotate(6deg);} }
+  @keyframes vs-float{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+  @keyframes vs-twinkle{ 0%,100%{opacity:0.35; transform:scale(0.8);} 50%{opacity:1; transform:scale(1.25);} }
+  .vs-badge{ position:relative; width:96px; height:96px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.8rem; border:2px solid var(--green); animation:vs-ping 2s infinite; background:rgba(57,255,20,0.05); }
+  .vs-checklist{ display:flex; gap:16px; font-size:2.2rem; }
+  .vs-checklist span{ display:inline-block; opacity:0; animation:vs-pop .5s forwards; }
+  .vs-checklist span:nth-child(1){animation-delay:.05s;} .vs-checklist span:nth-child(2){animation-delay:.2s;} .vs-checklist span:nth-child(3){animation-delay:.35s;} .vs-checklist span:nth-child(4){animation-delay:.5s;} .vs-checklist span:nth-child(5){animation-delay:.65s;}
+  .vs-shield-scene{ position:relative; width:104px; height:104px; border-radius:50%; border:2px solid var(--blue); display:flex; align-items:center; justify-content:center; font-size:2.6rem; box-shadow:0 0 30px rgba(0,240,255,0.3); }
+  .vs-shield-scene .vs-orbiter{ position:absolute; font-size:1.3rem; animation:vs-orbit 4s linear infinite; top:50%; left:50%; margin:-13px; }
+  .vs-shield-scene .vs-orbiter:nth-child(2){ animation-delay:-1.3s; }
+  .vs-shield-scene .vs-orbiter:nth-child(3){ animation-delay:-2.6s; }
+  .vs-vault-scene{ display:flex; align-items:center; gap:18px; font-size:2.8rem; }
+  .vs-vault-scene .vs-key{ animation:vs-spin 3s linear infinite; display:inline-block; }
+  .vs-battle{ display:flex; align-items:center; gap:20px; font-size:2.6rem; }
+  .vs-battle .vs-weak{ animation:vs-shake 1.6s ease-in-out infinite; display:inline-block; }
+  .vs-battle .vs-strong{ animation:badge-pulse 2s ease-in-out infinite; display:inline-block; }
+  .vs-battle .vs-versus{ font-family:'Orbitron',sans-serif; color:var(--gold); font-size:1.3rem; }
+  .vs-secret{ display:flex; align-items:center; gap:14px; font-size:2.6rem; }
+  .vs-secret .vs-wink{ animation:wink 3s ease-in-out infinite; display:inline-block; }
+  .vs-trap-scene{ position:relative; width:104px; height:104px; display:flex; align-items:center; justify-content:center; }
+  .vs-trap-scene .vs-web{ position:absolute; font-size:3.6rem; opacity:0.5; }
+  .vs-trap-scene .vs-caught{ position:relative; font-size:1.8rem; animation:vs-shake 2s ease-in-out infinite; display:inline-block; }
+  .vs-trap-scene .vs-ring{ position:absolute; inset:0; border-radius:50%; animation:vs-pingred 1.8s infinite; }
+  .vs-game-scene{ display:flex; align-items:center; gap:22px; font-size:2.6rem; }
+  .vs-game-scene .vs-glow-green{ animation:vs-twinkle 1.4s ease-in-out infinite; display:inline-block; }
+  .vs-game-scene .vs-glow-red{ animation:vs-twinkle 1.4s ease-in-out infinite reverse; display:inline-block; }
+  .vs-medal-scene{ position:relative; width:104px; height:104px; display:flex; align-items:center; justify-content:center; font-size:2.8rem; }
+  .vs-medal-scene .vs-orbiter{ position:absolute; font-size:1.2rem; animation:vs-orbit 5s linear infinite; top:50%; left:50%; margin:-11px; }
+  .vs-medal-scene .vs-orbiter:nth-child(2){ animation-delay:-1.6s; }
+  .vs-medal-scene .vs-orbiter:nth-child(3){ animation-delay:-3.3s; }
+  .vs-brain-scene{ position:relative; width:112px; height:112px; display:flex; align-items:center; justify-content:center; font-size:2.8rem; }
+  .vs-brain-scene .vs-q{ position:absolute; font-size:1.4rem; animation:vs-float 2.4s ease-in-out infinite; color:var(--gold); font-weight:700; }
+  .vs-brain-scene .vs-q1{ top:-6px; left:8px; }
+  .vs-brain-scene .vs-q2{ top:10px; right:0; animation-delay:.6s; }
+  .vs-brain-scene .vs-q3{ bottom:-4px; left:30%; animation-delay:1.2s; }
+  .vs-trophy-scene{ position:relative; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  .vs-trophy-scene .vs-sparkle{ position:absolute; font-size:1.2rem; animation:vs-twinkle 1.5s ease-in-out infinite; }
+  .vs-cert-scene{ display:flex; align-items:center; gap:16px; font-size:2.6rem; }
+  .vs-cert-scene .vs-ribbon{ display:inline-block; animation:vs-sway 2.4s ease-in-out infinite; transform-origin:top center; }
+  .vs-wave-scene{ display:flex; align-items:center; gap:20px; font-size:2.6rem; }
+  .vs-wave-scene span{ animation:bob 2s ease-in-out infinite; display:inline-block; }
+  .vs-wave-scene span:nth-child(2){ animation-delay:.3s; }
+  .vs-wave-scene span:nth-child(3){ animation-delay:.6s; }
+
+  /* slide entry transition */
+  .present-inner.slide-in{ animation:slideFadeIn .45s ease; }
+  @keyframes slideFadeIn{ from{ opacity:0; transform:translateY(18px) scale(0.98);} to{ opacity:1; transform:translateY(0) scale(1);} }
+
+  /* ============ TEACHER DASHBOARD ============ */
+  .td-gate{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .td-gate input{
+    padding:14px 16px; border-radius:10px; border:1px solid var(--card-line); background:#0a0a18; color:var(--ink);
+    font-size:0.95rem; outline:none; min-width:220px;
+  }
+  .td-gate input:focus{ border-color:var(--green); }
+  .td-gate button, #td-refresh{
+    background:var(--green); color:#04170a; border:none; padding:14px 22px; border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  #td-summary{ margin:16px 0; font-size:0.95rem; color:var(--dim); }
+  #td-summary b{ color:var(--green); font-size:1.3rem; }
+  .td-note{ color:var(--dim); font-size:0.85rem; margin-top:-10px; }
+  .td-warn{ color:var(--gold); font-size:0.85rem; }
+
+  @media print{
+    nav, #progress-track, .no-print, #presentation-view{ display:none !important; }
+    section{ padding:0; }
+    body{ background:white; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#briefing">Skip to lesson content</a>
+<div id="confetti-layer"></div>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div id="floaty-layer"></div>
+<div id="progress-track"></div>
+
+<nav>
+  <div class="nav-brand">🕵️ FILE #007</div>
+  <div class="nav-links" id="nav-links">
+    <a href="#briefing">Briefing</a>
+    <a href="#gadgets">Gadgets</a>
+    <a href="#vault">Passwords</a>
+    <a href="#traps">Traps</a>
+    <a href="#rules">Golden Rules</a>
+    <a href="#quiz">Final Quiz</a>
+    <a href="#leaderboard">Class Leaderboard</a>
+    <a href="#certificate">Certificate</a>
+    <a href="#teacher-dashboard">🔒 Teacher Dashboard</a>
+  </div>
+  <div class="nav-right">
+    <button class="mode-btn active" id="btn-practice-mode">🎮 Practice</button>
+    <button class="mode-btn" id="btn-present-mode">🎬 Teach / Present</button>
+    <div id="spy-points">⭐ 0 Spy Points</div>
+    <button class="reset-btn" id="btn-reset" title="Clears this device only — your teacher's saved class record is not affected">↺ Switch Student</button>
+  </div>
+</nav>
+
+<div id="interactive-view">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="classified">CLASSIFIED FILE #007</div>
+  <h1>SECRET AGENT<br><span>SPY TRAINING</span></h1>
+  <p class="tag">"This message will not self-destruct... but your enemies' plans will, once you finish this training!"</p>
+  <div class="stamp">TOP SECRET</div>
+
+  <div class="name-gate">
+    <input type="text" id="student-name" placeholder="Enter your Agent name to begin...">
+    <button class="cta-btn" id="btn-set-name">🔓 Check In</button>
+  </div>
+  <div class="welcome-back" id="welcome-msg"></div>
+
+  <div class="cta-row">
+    <button class="cta-btn" onclick="document.getElementById('briefing').scrollIntoView()">Accept Mission</button>
+    <button class="cta-btn ghost" id="btn-present-mode-2">🎬 Open Classroom Slides</button>
+  </div>
+
+  <div class="mascots">
+    <span title="Agent Nova">🕶️</span>
+    <span title="Agent Blaze">🦸</span>
+    <span title="Chip the robot mouse">🐭</span>
+  </div>
+</section>
+
+<!-- BRIEFING -->
+<section id="briefing">
+  <div class="eyebrow">Mission Briefing</div>
+  <h2>Your mission today, Agent</h2>
+  <div class="walk-strip" aria-hidden="true">
+    <span class="walker" style="animation-duration:14s;">🕶️</span>
+    <span class="walker" style="animation-duration:11s; animation-delay:-4s;">🦸</span>
+    <span class="walker" style="animation-duration:9s; animation-delay:-7s; font-size:1.4rem;">🐭</span>
+  </div>
+  <div class="mission-grid" id="mission-grid">
+    <div class="mission-card reveal" data-track="gadgets"><div class="num">01</div><div class="icon">💻</div><p>Learn your Spy Gadgets (computer &amp; phone)</p><div class="status">Not started</div></div>
+    <div class="mission-card reveal" data-track="vault"><div class="num">02</div><div class="icon">🔑</div><p>Create Unbreakable Secret Codes (passwords)</p><div class="status">Not started</div></div>
+    <div class="mission-card reveal" data-track="traps"><div class="num">03</div><div class="icon">🕸️</div><p>Spot sneaky Enemy Traps online</p><div class="status">Not started</div></div>
+    <div class="mission-card reveal" data-track="rules"><div class="num">04</div><div class="icon">⭐</div><p>Follow the Golden Spy Rules</p><div class="status">Not started</div></div>
+    <div class="mission-card reveal" data-track="quiz"><div class="num">05</div><div class="icon">🏅</div><p>Pass the Final Mission Quiz &amp; earn your certificate</p><div class="status">Not started</div></div>
+  </div>
+</section>
+
+<!-- GADGETS -->
+<section id="gadgets">
+  <div class="eyebrow">Gadget HQ</div>
+  <h2>Your spy gadgets need <span class="accent">protection</span></h2>
+  <div class="gadget-row">
+    <div class="gadget-card reveal-pop">
+      <div class="gadget-shield">💻
+        <span class="bug bug1">🐛</span>
+        <span class="bug bug2">👾</span>
+        <span class="bug bug3">🦠</span>
+      </div>
+      <h3>Your Laptop</h3>
+      <p class="fun" style="color:var(--dim); font-size:0.8rem; margin:0 0 6px;">Watch the virus bugs bounce right off the firewall shield!</p>
+      <ul>
+        <li>Lock screen password</li>
+        <li>Only trusted apps installed</li>
+        <li>Never left unlocked in public</li>
+        <li>Updated software = stronger shield</li>
+      </ul>
+    </div>
+    <div class="gadget-card reveal-pop">
+      <div class="gadget-shield">📱</div>
+      <div class="guard-row"><span class="guard">🔐</span><span class="guard">🔐</span></div>
+      <h3>Your Phone</h3>
+      <p class="fun" style="color:var(--dim); font-size:0.8rem; margin:0 0 6px;">Two tiny padlock guards, always on duty.</p>
+      <ul>
+        <li>Your Secret Communicator</li>
+        <li>Guarded by a strong passcode</li>
+        <li>Screen locks when idle</li>
+        <li>Apps kept fully updated</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PASSWORD VAULT (signature interactive) -->
+<section id="vault">
+  <div class="eyebrow">Password Power</div>
+  <h2>Crack-proof your <span class="accent">Secret Code</span></h2>
+  <div class="vault-wrap reveal">
+    <span class="keyhole k1">🔑</span><span class="keyhole k2">🗝️</span>
+    <p class="fun" style="color:var(--dim); margin-top:0;">Type a practice password below and watch the vault react. Never type a real password into any website — this box just plays with your keyboard and does not save or send anything anywhere.</p>
+    <input type="text" class="vault-input" id="pw-input" placeholder="Try typing here, Agent..." autocomplete="off" spellcheck="false">
+    <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+    <div class="meter-label" id="meter-label" style="color:var(--dim);">Enter a code to begin</div>
+    <div class="checklist">
+      <span class="chip" id="chk-len">8+ characters</span>
+      <span class="chip" id="chk-upper">Big letter</span>
+      <span class="chip" id="chk-lower">small letter</span>
+      <span class="chip" id="chk-num">number</span>
+      <span class="chip" id="chk-sym">symbol</span>
+    </div>
+    <div class="vault-scene">
+      <div class="vault-door" id="vault-door">🔒</div>
+      <div class="glitch-guy" id="glitch-guy">🕴️</div>
+    </div>
+    <p class="vault-msg" id="vault-msg">Agent Glitch is standing by, crowbar ready...</p>
+    <p class="crack-time" id="crack-time">Estimated guess time for this code: <b>—</b></p>
+  </div>
+</section>
+
+<!-- TRAP GAME -->
+<section id="traps">
+  <span class="web-decor">🕸️</span>
+  <span class="dangling-chip">🐭</span>
+  <div class="eyebrow">Spot The Trap</div>
+  <h2>Trap or <span class="accent">Treasure?</span></h2>
+  <p style="color:var(--dim); margin-top:-14px;">Read each message and decide — is it safe, or an Enemy Trap? Click your answer to earn Spy Points and see why.</p>
+  <div class="scanner"><span class="glass">🔍</span> Agent Nova's spy-scanner is sweeping the messages below...</div>
+  <div class="trap-timer-bar"><div class="trap-timer-fill" id="trap-timer-fill"></div></div>
+  <div class="trap-game" id="trap-game"></div>
+  <p id="trap-summary"></p>
+</section>
+
+<!-- GOLDEN RULES -->
+<section id="rules">
+  <div class="eyebrow">Golden Spy Rules</div>
+  <h2>The <span class="accent">Golden Rules</span> — memorize these</h2>
+  <div class="medal-wrap"><span class="medal">🏅</span></div>
+  <div class="rules-list">
+    <div class="rule-item reveal"><div class="rule-num">1</div><p>Keep your Secret Code (password) strong &amp; private.</p></div>
+    <div class="rule-item reveal"><div class="rule-num">2</div><p>Never share personal info with strangers.</p></div>
+    <div class="rule-item reveal"><div class="rule-num">3</div><p>Think before you click — spot the Enemy Trap!</p></div>
+    <div class="rule-item reveal"><div class="rule-num">4</div><p>Tell a trusted adult if something feels wrong.</p></div>
+    <div class="rule-item reveal"><div class="rule-num">5</div><p>Play, watch, and browse only what's right for your age.</p></div>
+  </div>
+</section>
+
+<!-- FINAL QUIZ -->
+<section id="quiz">
+  <div class="eyebrow">Final Mission</div>
+  <h2>Mission Quiz Challenge</h2>
+  <div id="quiz-container"></div>
+  <div id="quiz-final"></div>
+</section>
+
+<!-- LEADERBOARD (teacher tool) -->
+<section id="leaderboard">
+  <div class="eyebrow">Classroom Tool</div>
+  <h2>Class <span class="accent">Leaderboard</span></h2>
+  <p style="color:var(--dim); margin-top:-14px;">Teachers: add each agent's or team's name and score here to run a live classroom leaderboard. Saved on this device — entries stay on the board and can't be deleted.</p>
+  <div class="leaderboard-form">
+    <input type="text" id="lb-name" placeholder="Agent or team name">
+    <input type="number" id="lb-score" placeholder="Spy Points" style="width:120px;">
+    <button id="lb-add">➕ Add to Board</button>
+    <button id="lb-add-me" style="background:var(--green); color:#04170a; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer;">⭐ Add My Score</button>
+  </div>
+  <div id="lb-table-wrap"></div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate">
+  <div class="eyebrow">Certificate Distribution</div>
+  <h2>Claim your <span class="accent">Spy Certificate</span></h2>
+  <div class="cert-form no-print">
+    <input type="text" id="agent-name" placeholder="Type your name, Agent...">
+    <button id="btn-gen-cert">🏅 Generate Certificate</button>
+  </div>
+  <div class="certificate" id="cert-output">
+    <div class="cert-badge">🏅</div>
+    <div class="cert-title">OFFICIAL SPY CERTIFICATE</div>
+    <div class="cert-name" id="cert-name-out">Agent ___________</div>
+    <p class="cert-body">This certifies that the above has completed Digital Spy Training and is now a Certified Cyber-Safe Secret Agent — trained in gadget protection, secret codes, enemy-trap detection, and the Golden Spy Rules.</p>
+    <div class="cert-stats">
+      <div><b id="cert-stat-points">0</b>Spy Points</div>
+      <div><b id="cert-stat-quiz">0/4</b>Quiz Score</div>
+    </div>
+    <div class="cert-sign">Signed: HQ Spy Command 🕵️</div>
+    <div class="cert-actions no-print">
+      <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+      <button class="print-btn gold" id="btn-download-cert">⬇️ Download as Image</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER DASHBOARD -->
+<section id="teacher-dashboard">
+  <div class="eyebrow">For Teachers Only</div>
+  <h2>Class <span class="accent">Record</span> Dashboard</h2>
+  <p class="td-note">Every agent who checks in with their name gets saved to your private class record — they can't edit or delete it. Enter your teacher passcode to view who has logged in and how they're doing.</p>
+  <div class="td-gate no-print" id="td-gate">
+    <input type="password" id="td-passcode" placeholder="Teacher passcode" autocomplete="off">
+    <button id="td-unlock">🔓 Unlock Dashboard</button>
+  </div>
+  <div id="td-panel" style="display:none;">
+    <div class="cta-row no-print" style="justify-content:flex-start; margin-top:0;">
+      <button class="cta-btn ghost" id="td-refresh">🔄 Refresh Records</button>
+    </div>
+    <div id="td-summary"></div>
+    <div id="td-table-wrap"></div>
+  </div>
+</section>
+
+<footer>
+  Stay smart. Stay safe. Stay <span class="fun">sneaky-safe</span> online. 🕶️
+  <br><span style="font-size:0.75rem;">Each agent's name and progress is saved to their teacher's private class record.</span>
+</footer>
+</div><!-- /interactive-view -->
+
+<!-- PRESENTATION MODE -->
+<div id="presentation-view">
+  <div class="present-stage">
+    <div class="present-inner" id="slide-content"></div>
+    <div class="notes-panel" id="notes-panel"></div>
+  </div>
+  <div class="present-bar">
+    <div class="present-controls">
+      <button id="pv-exit">✕ Exit</button>
+      <button id="pv-prev">◀ Prev</button>
+      <button id="pv-next">Next ▶</button>
+      <button id="pv-notes">🗒️ Notes</button>
+      <button id="pv-fullscreen">⛶ Fullscreen</button>
+    </div>
+    <div class="slide-dots" id="slide-dots"></div>
+    <div id="slide-counter">1 / 20</div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   STATE + PERSISTENCE
+========================================================= */
+/* =========================================================
+   TEACHER CONFIG — paste your Google Sheet Web App URL below
+   (See the "Class Record Setup Guide" for how to get this URL.
+   Until it's filled in, student progress only saves on each
+   student's own device and the Teacher Dashboard stays empty.)
+========================================================= */
+const CONFIG = {
+  SHEET_WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbx9LJu7xtRjnaDgpHbcqwI864kZUuezJiC2E7iVnLqCwVp4hlcrNMn8kYaPa3TLMa-Y/exec',
+  TEACHER_PASSCODE: 'Vanisha_@06'   // change this to whatever passcode you want
+};
+
+const STORAGE_KEY = 'spyTrainingState_v2';
+const LB_KEY = 'spyTrainingLeaderboard_v1';
+let state = {
+  name: '',
+  points: 0,
+  vaultCracked: false,
+  trapAnswered: {},
+  quizAnswered: {},
+  quizScore: 0,
+  tracksDone: {},
+  certificateIssued: false
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ state = Object.assign(state, JSON.parse(raw)); }
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadLB(){
+  try{ return JSON.parse(localStorage.getItem(LB_KEY) || '[]'); }catch(e){ return []; }
+}
+function saveLB(list){
+  try{ localStorage.setItem(LB_KEY, JSON.stringify(list)); }catch(e){}
+}
+
+/* =========================================================
+   CLASS RECORD SYNC — sends each student's info to the
+   teacher's private Google Sheet so it's saved centrally and
+   can't be edited or deleted by the student.
+========================================================= */
+function classRecordConnected(){
+  return !!(CONFIG.SHEET_WEBAPP_URL && CONFIG.SHEET_WEBAPP_URL.indexOf('PASTE_YOUR') === -1);
+}
+function syncToClassRecord(){
+  if(!classRecordConnected() || !state.name) return;
+  const missionsTotal = 5;
+  const missionsDone = Object.keys(state.tracksDone).filter(k => state.tracksDone[k]).length;
+  const payload = {
+    name: state.name,
+    points: state.points,
+    quizScore: state.quizScore,
+    quizTotal: (typeof quizData !== 'undefined' ? quizData.length : 5),
+    missionsDone: missionsDone,
+    missionsTotal: missionsTotal,
+    certificateIssued: !!state.certificateIssued,
+    lastSeen: new Date().toISOString()
+  };
+  fetch(CONFIG.SHEET_WEBAPP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS preflight
+    body: JSON.stringify(payload)
+  }).catch(() => { /* fails silently — local progress is still saved */ });
+}
+
+/* =========================================================
+   SOUND (Web Audio, no external files)
+========================================================= */
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  return audioCtx;
+}
+function tone(freq, dur, type, delay, vol){
+  const ctx = getCtx();
+  if(!ctx) return;
+  const t0 = ctx.currentTime + (delay||0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(vol||0.12, t0);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur||0.15));
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + (dur||0.15) + 0.02);
+}
+const sfx = {
+  click: () => tone(440, 0.06, 'square', 0, 0.05),
+  correct: () => { tone(523,0.1,'sine',0,0.12); tone(659,0.1,'sine',0.1,0.12); tone(784,0.15,'sine',0.2,0.12); },
+  wrong: () => { tone(180,0.25,'sawtooth',0,0.09); },
+  stamp: () => { tone(90,0.18,'square',0,0.15); },
+  crack: () => { tone(300,0.08,'sine',0,0.1); tone(500,0.08,'sine',0.08,0.1); tone(700,0.08,'sine',0.16,0.1); tone(1000,0.2,'sine',0.24,0.12); },
+  fanfare: () => { [523,659,784,1046].forEach((f,i)=>tone(f,0.22,'triangle',i*0.13,0.12)); }
+};
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+function confettiBurst(count){
+  const layer = document.getElementById('confetti-layer');
+  const colors = ['#39FF14','#00F0FF','#B026FF','#FFD700','#FF3131'];
+  for(let i=0;i<(count||60);i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+/* =========================================================
+   AMBIENT VISUALS: scroll-reveal, floating icons, matrix rain
+========================================================= */
+function initScrollReveal(){
+  if(!('IntersectionObserver' in window)) return;
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .reveal-pop').forEach(el => revealObserver.observe(el));
+}
+// Re-run whenever new dynamic cards are added (trap game, quiz) — small delay lets DOM settle
+setTimeout(initScrollReveal, 50);
+
+function initFloatyIcons(){
+  const layer = document.getElementById('floaty-layer');
+  const icons = ['🕶️','🔍','📡','💾','👾','🎧','🛰️','🔦','🧩','📶'];
+  const count = window.innerWidth < 700 ? 8 : 16;
+  for(let i=0;i<count;i++){
+    const el = document.createElement('span');
+    el.className = 'floaty-icon';
+    el.textContent = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = Math.random()*400 + 'vh';
+    el.style.animationDuration = (6 + Math.random()*6) + 's';
+    el.style.animationDelay = (Math.random()*4) + 's';
+    el.style.fontSize = (1.1 + Math.random()*1.2) + 'rem';
+    layer.appendChild(el);
+  }
+}
+initFloatyIcons();
+
+function initMatrixRain(){
+  const canvas = document.getElementById('matrix-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, columns, drops;
+  const chars = 'アイウエオカキクケコサシスセソ01アカサナ0123456789';
+  function resize(){
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+    columns = Math.floor(w / 18);
+    drops = new Array(columns).fill(0).map(() => Math.random()*-50);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function draw(){
+    ctx.fillStyle = 'rgba(13,13,26,0.12)';
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = '#39FF14';
+    ctx.font = '15px monospace';
+    for(let i=0;i<columns;i++){
+      const text = chars[Math.floor(Math.random()*chars.length)];
+      ctx.fillText(text, i*18, drops[i]*18);
+      if(drops[i]*18 > h && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+initMatrixRain();
+
+/* =========================================================
+   SPY POINTS + PROGRESS
+========================================================= */
+function addPoints(n){
+  state.points += n;
+  document.getElementById('spy-points').textContent = '⭐ ' + state.points + ' Spy Points';
+  saveState();
+}
+function markTrack(track){
+  state.tracksDone[track] = true;
+  saveState();
+  updateMissionCards();
+  syncToClassRecord();
+}
+function updateMissionCards(){
+  document.querySelectorAll('.mission-card').forEach(card => {
+    const t = card.dataset.track;
+    const done = !!state.tracksDone[t];
+    card.classList.toggle('done', done);
+    card.querySelector('.status').textContent = done ? '✔ Complete' : 'Not started yet';
+  });
+}
+function updateScrollProgress(){
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const height = (doc.scrollHeight - doc.clientHeight) || 1;
+  const pct = Math.min(100, (scrollTop/height)*100);
+  document.getElementById('progress-track').style.width = pct + '%';
+}
+window.addEventListener('scroll', updateScrollProgress, {passive:true});
+
+/* =========================================================
+   NAME CHECK-IN
+========================================================= */
+const studentNameInput = document.getElementById('student-name');
+document.getElementById('btn-set-name').addEventListener('click', () => {
+  const v = studentNameInput.value.trim();
+  if(!v) return;
+  state.name = v;
+  saveState();
+  document.getElementById('welcome-msg').textContent = classRecordConnected()
+    ? 'Welcome aboard, Agent ' + v + '! Your progress is saved for your teacher\'s class record.'
+    : 'Welcome aboard, Agent ' + v + '! Your progress will be saved on this device.';
+  document.getElementById('agent-name').value = v;
+  sfx.stamp();
+  syncToClassRecord();
+});
+
+/* =========================================================
+   PASSWORD VAULT
+========================================================= */
+const pwInput = document.getElementById('pw-input');
+const meterFill = document.getElementById('meter-fill');
+const meterLabel = document.getElementById('meter-label');
+const vaultDoor = document.getElementById('vault-door');
+const glitchGuy = document.getElementById('glitch-guy');
+const vaultMsg = document.getElementById('vault-msg');
+const crackTime = document.getElementById('crack-time');
+const chkLen = document.getElementById('chk-len');
+const chkUpper = document.getElementById('chk-upper');
+const chkLower = document.getElementById('chk-lower');
+const chkNum = document.getElementById('chk-num');
+const chkSym = document.getElementById('chk-sym');
+
+function estimateCrackTime(v){
+  if(!v) return '—';
+  let pool = 0;
+  if(/[a-z]/.test(v)) pool += 26;
+  if(/[A-Z]/.test(v)) pool += 26;
+  if(/[0-9]/.test(v)) pool += 10;
+  if(/[^A-Za-z0-9]/.test(v)) pool += 32;
+  if(pool === 0) return '—';
+  const combos = Math.pow(pool, v.length);
+  const guessesPerSecond = 1e9;
+  const seconds = combos / guessesPerSecond / 2;
+  if(seconds < 1) return 'instantly';
+  const units = [
+    [60,'seconds'],[60,'minutes'],[24,'hours'],[365,'days'],[100,'years'],[1000,'centuries']
+  ];
+  let val = seconds, label = 'seconds';
+  for(const [div, name] of units){
+    if(val < div){ label = name; break; }
+    val = val/div; label = name;
+  }
+  if(label === 'centuries' && val > 1000) return 'longer than the universe has existed';
+  return Math.max(1,Math.round(val)) + ' ' + label;
+}
+
+pwInput.addEventListener('input', () => {
+  const v = pwInput.value;
+  const hasLen = v.length >= 8;
+  const hasUpper = /[A-Z]/.test(v);
+  const hasLower = /[a-z]/.test(v);
+  const hasNum = /[0-9]/.test(v);
+  const hasSym = /[^A-Za-z0-9]/.test(v);
+
+  chkLen.classList.toggle('on', hasLen);
+  chkUpper.classList.toggle('on', hasUpper);
+  chkLower.classList.toggle('on', hasLower);
+  chkNum.classList.toggle('on', hasNum);
+  chkSym.classList.toggle('on', hasSym);
+
+  const score = [hasLen,hasUpper,hasLower,hasNum,hasSym].filter(Boolean).length;
+  const pct = v.length === 0 ? 0 : (score/5)*100;
+  meterFill.style.width = pct + '%';
+  crackTime.innerHTML = 'Estimated guess time for this code: <b>' + estimateCrackTime(v) + '</b>';
+
+  let color, label, msg;
+  if(v.length === 0){
+    color = 'var(--dim)'; label='Enter a code to begin'; msg="Agent Glitch is standing by, crowbar ready...";
+    vaultDoor.style.transform='none'; glitchGuy.style.transform='none';
+  } else if(score <= 1){
+    color='var(--red)'; label="WEAK — enemy's favorite!";
+    msg="CRASH! Agent Glitch kicked that door down like cardboard.";
+    vaultDoor.style.transform='rotate(-25deg) translateX(-10px)';
+    glitchGuy.style.transform='translateX(20px) scale(1.1)';
+  } else if(score <=3){
+    color='var(--gold)'; label='GETTING BETTER — keep going!';
+    msg="Hmm, Glitch is starting to sweat a little...";
+    vaultDoor.style.transform='rotate(-6deg)';
+    glitchGuy.style.transform='translateX(6px)';
+  } else {
+    color='var(--green)'; label='SUPER STRONG — impossible to crack!';
+    msg="BOING! ZAP! Glitch bounced right off. Vault secured. 🔒";
+    vaultDoor.style.transform='none';
+    glitchGuy.style.transform='translateX(-14px) rotate(20deg)';
+    if(!state.vaultCracked){
+      state.vaultCracked = true;
+      addPoints(10);
+      markTrack('vault');
+      sfx.crack();
+      confettiBurst(30);
+    }
+  }
+  meterFill.style.background = color;
+  meterLabel.style.color = color;
+  meterLabel.textContent = label;
+  vaultMsg.textContent = msg;
+});
+
+/* mark gadgets track done just by visiting for 4s (simple engagement signal) */
+const gadgetsSection = document.getElementById('gadgets');
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        setTimeout(() => {
+          if(!state.tracksDone.gadgets){
+            markTrack('gadgets');
+            addPoints(5);
+          }
+        }, 3000);
+      }
+    });
+  }, {threshold:0.6});
+  io.observe(gadgetsSection);
+}
+
+/* =========================================================
+   TRAP GAME
+========================================================= */
+const trapData = [
+  {text:'"Grandma: Call me when you get home ❤️"', isTrap:false, explain:'A known family member checking in safely is not a trap.'},
+  {text:'"CONGRATULATIONS!! You won a FREE iPhone!! Click NOW!! 🎉🎉"', isTrap:true, explain:'Too-good-to-be-true prizes with urgent "click now" language are a classic Enemy Trap.'},
+  {text:"\"Teacher: Don't forget homework is due Friday\"", isTrap:false, explain:'A normal reminder from a known teacher is safe.'},
+  {text:"A stranger online: \"What's your school name and address? Let's be best friends!\"", isTrap:true, explain:'Strangers asking for your location or school is a serious Enemy Trap — tell a trusted adult.'},
+  {text:"\"Hi, I'm 10 too! Trust me, tell me where you live 😊\"", isTrap:true, explain:'You can never verify who is really behind a message online — never share where you live.'},
+  {text:'"Mom: Dinner is ready, come downstairs"', isTrap:false, explain:'A message from a known family member with no requests for info is safe.'},
+];
+const trapGame = document.getElementById('trap-game');
+let trapAnsweredCount = 0;
+let trapCorrectCount = 0;
+
+trapData.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'trap-msg-card reveal';
+  card.innerHTML =
+    '<p>' + item.text + '</p>' +
+    '<div class="trap-btns" data-idx="' + i + '">' +
+      '<button class="btn-treasure">🟢 TREASURE</button>' +
+      '<button class="btn-trap">🔴 TRAP</button>' +
+    '</div>';
+  trapGame.appendChild(card);
+});
+
+trapGame.addEventListener('click', (e) => {
+  if(!e.target.matches('button')) return;
+  const btnsDiv = e.target.closest('.trap-btns');
+  if(btnsDiv.dataset.answered) return;
+  btnsDiv.dataset.answered = "1";
+  const idx = parseInt(btnsDiv.dataset.idx);
+  const guessedTrap = e.target.classList.contains('btn-trap');
+  const correct = guessedTrap === trapData[idx].isTrap;
+
+  const tag = document.createElement('span');
+  tag.className = 'result-tag ' + (correct ? 'result-correct' : 'result-wrong');
+  tag.textContent = correct ? '✔ Correct, Agent!' : '✘ Not quite!';
+  btnsDiv.appendChild(tag);
+
+  const explainEl = document.createElement('div');
+  explainEl.className = 'trap-explain';
+  explainEl.textContent = trapData[idx].explain;
+  btnsDiv.parentElement.appendChild(explainEl);
+
+  [...btnsDiv.querySelectorAll('button')].forEach(b => b.disabled = true);
+
+  trapAnsweredCount++;
+  if(correct){ trapCorrectCount++; addPoints(5); sfx.correct(); }
+  else { sfx.wrong(); }
+
+  if(trapAnsweredCount === trapData.length){
+    markTrack('traps');
+    const summary = document.getElementById('trap-summary');
+    summary.style.display = 'block';
+    summary.textContent = '🕵️ Round complete! You spotted ' + trapCorrectCount + ' out of ' + trapData.length + ' correctly.';
+    confettiBurst(40);
+  }
+});
+
+/* trap countdown timer bar, purely for classroom pacing/atmosphere, loops */
+let trapTimeLeft = 20;
+const trapTimerFill = document.getElementById('trap-timer-fill');
+setInterval(() => {
+  trapTimeLeft -= 1;
+  if(trapTimeLeft < 0) trapTimeLeft = 20;
+  trapTimerFill.style.width = (trapTimeLeft/20*100) + '%';
+}, 1000);
+
+/* =========================================================
+   FINAL QUIZ
+========================================================= */
+const quizData = [
+  {
+    q: "Which of these is the STRONGEST password?",
+    opts: ["123456", "mydogname", "Tig$er82!Zoo", "password"],
+    correct: 2
+  },
+  {
+    q: "A stranger online asks for your home address. You should:",
+    opts: ["Tell them right away", "Say NO and tell a trusted adult", "Ask them why they want it", "Give a fake address"],
+    correct: 1
+  },
+  {
+    q: 'You get a pop-up: "You WON a free game console! Click here NOW!" You should:',
+    opts: ["Click immediately, free stuff!", "Close it and tell an adult", "Share it with all your friends", "Enter your password to claim it"],
+    correct: 1
+  },
+  {
+    q: "What should you do if a game chat makes you uncomfortable?",
+    opts: ["Ignore it and keep playing", "Reply angrily", "Tell a trusted adult and leave the chat", "Share your feelings with the stranger"],
+    correct: 2
+  },
+  {
+    q: "Which of these is safe to share with a trusted parent or guardian, but NOT a stranger online?",
+    opts: ["Your password", "The weather today", "Your favorite color", "What you had for lunch"],
+    correct: 0
+  }
+];
+const quizContainer = document.getElementById('quiz-container');
+let quizScore = 0;
+let quizAnswered = 0;
+
+quizData.forEach((q, qi) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card reveal';
+  const optsHtml = q.opts.map((opt,oi) =>
+    '<button class="quiz-opt" data-q="' + qi + '" data-o="' + oi + '">' + String.fromCharCode(65+oi) + ') ' + opt + '</button>'
+  ).join('');
+  card.innerHTML =
+    '<div class="quiz-q">Question ' + (qi+1) + ': ' + q.q + '</div>' +
+    '<div class="quiz-opts">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback" id="fb-' + qi + '"></div>';
+  quizContainer.appendChild(card);
+});
+
+quizContainer.addEventListener('click', (e) => {
+  if(!e.target.matches('.quiz-opt')) return;
+  const card = e.target.closest('.quiz-card');
+  if(card.dataset.answered) return;
+  card.dataset.answered = "1";
+  const qi = parseInt(e.target.dataset.q);
+  const oi = parseInt(e.target.dataset.o);
+  const opts = card.querySelectorAll('.quiz-opt');
+  const isCorrect = oi === quizData[qi].correct;
+  opts[oi].classList.add(isCorrect ? 'correct' : 'incorrect');
+  opts[quizData[qi].correct].classList.add('correct');
+  opts.forEach(o => o.disabled = true);
+  const fb = document.getElementById('fb-' + qi);
+  fb.textContent = isCorrect ? "Nice spy work! 🎉" : "Close call — the right answer is highlighted above.";
+  fb.style.color = isCorrect ? 'var(--green)' : 'var(--red)';
+  if(isCorrect){ quizScore++; addPoints(10); sfx.correct(); } else { sfx.wrong(); }
+  quizAnswered++;
+  state.quizScore = quizScore;
+  saveState();
+  if(quizAnswered === quizData.length){
+    markTrack('quiz');
+    const finalEl = document.getElementById('quiz-final');
+    finalEl.style.display = 'block';
+    finalEl.textContent = '🏆 Mission Complete! You scored ' + quizScore + '/' + quizData.length + '. Head to the Certificate section to claim your badge!';
+    document.getElementById('cert-stat-quiz').textContent = quizScore + '/' + quizData.length;
+    sfx.fanfare();
+    confettiBurst(80);
+  }
+});
+
+/* mark rules track viewed */
+const rulesSection = document.getElementById('rules');
+if('IntersectionObserver' in window){
+  const io2 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting && !state.tracksDone.rules){
+        markTrack('rules');
+        addPoints(5);
+      }
+    });
+  }, {threshold:0.6});
+  io2.observe(rulesSection);
+}
+
+/* =========================================================
+   CLASS LEADERBOARD
+========================================================= */
+function renderLeaderboard(){
+  const list = loadLB().sort((a,b) => b.score - a.score);
+  const wrap = document.getElementById('lb-table-wrap');
+  if(list.length === 0){
+    wrap.innerHTML = '<p class="lb-empty">No agents on the board yet — add the first score above!</p>';
+    return;
+  }
+  let rows = list.map((item, i) =>
+    '<tr><td>' + (i+1) + '</td><td>' + escapeHtml(item.name) + '</td><td>' + item.score + '</td></tr>'
+  ).join('');
+  wrap.innerHTML = '<table class="lb-table"><thead><tr><th>#</th><th>Agent / Team</th><th>Points</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('lb-add').addEventListener('click', () => {
+  const name = document.getElementById('lb-name').value.trim();
+  const score = parseInt(document.getElementById('lb-score').value) || 0;
+  if(!name) return;
+  const list = loadLB();
+  list.push({name, score});
+  saveLB(list);
+  document.getElementById('lb-name').value = '';
+  document.getElementById('lb-score').value = '';
+  renderLeaderboard();
+  sfx.click();
+});
+document.getElementById('lb-add-me').addEventListener('click', () => {
+  const name = state.name || 'Unnamed Agent';
+  const list = loadLB();
+  list.push({name, score: state.points});
+  saveLB(list);
+  renderLeaderboard();
+  sfx.correct();
+  confettiBurst(20);
+});
+/* =========================================================
+   CERTIFICATE
+========================================================= */
+document.getElementById('btn-gen-cert').addEventListener('click', () => {
+  const name = document.getElementById('agent-name').value.trim();
+  document.getElementById('cert-name-out').textContent = name ? 'Agent ' + name : 'Agent ___________';
+  document.getElementById('cert-stat-points').textContent = state.points;
+  document.getElementById('cert-stat-quiz').textContent = state.quizScore + '/' + quizData.length;
+  document.getElementById('certificate').scrollIntoView({behavior:'smooth', block:'center'});
+  state.certificateIssued = true;
+  saveState();
+  addPoints(15);
+  sfx.fanfare();
+  confettiBurst(60);
+  syncToClassRecord();
+});
+
+document.getElementById('btn-download-cert').addEventListener('click', () => {
+  const name = document.getElementById('cert-name-out').textContent;
+  const points = document.getElementById('cert-stat-points').textContent;
+  const quizS = document.getElementById('cert-stat-quiz').textContent;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200; canvas.height = 750;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#0f0f22';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.strokeStyle = '#FFD700';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(24,24,canvas.width-48,canvas.height-48);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(40,40,canvas.width-80,canvas.height-80);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFD700';
+  ctx.font = 'bold 26px Arial';
+  ctx.fillText('OFFICIAL SPY CERTIFICATE', canvas.width/2, 140);
+
+  ctx.fillStyle = '#e8e8f5';
+  ctx.font = 'bold 56px Arial';
+  ctx.fillText(name, canvas.width/2, 240);
+
+  ctx.fillStyle = '#8b8ba8';
+  ctx.font = '22px Arial';
+  wrapCanvasText(ctx, 'This certifies completion of Digital Spy Training: gadget protection, secret codes, enemy-trap detection, and the Golden Spy Rules.', canvas.width/2, 300, 820, 32);
+
+  ctx.fillStyle = '#39FF14';
+  ctx.font = 'bold 28px Arial';
+  ctx.fillText(points + ' Spy Points', canvas.width/2 - 180, 470);
+  ctx.fillText('Quiz Score: ' + quizS, canvas.width/2 + 180, 470);
+
+  ctx.fillStyle = '#00F0FF';
+  ctx.font = 'bold 22px Arial';
+  ctx.fillText('Signed: HQ Spy Command 🕵️', canvas.width/2, 570);
+
+  ctx.font = '48px Arial';
+  ctx.fillText('🏅', canvas.width/2, 660);
+
+  const link = document.createElement('a');
+  link.download = 'spy-certificate.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight){
+  const words = text.split(' ');
+  let line = '';
+  let yy = y;
+  for(let n=0;n<words.length;n++){
+    const testLine = line + words[n] + ' ';
+    if(ctx.measureText(testLine).width > maxWidth && n > 0){
+      ctx.fillText(line, x, yy);
+      line = words[n] + ' ';
+      yy += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, yy);
+}
+
+/* =========================================================
+   TEACHER DASHBOARD
+========================================================= */
+document.getElementById('td-unlock').addEventListener('click', () => {
+  const entered = document.getElementById('td-passcode').value;
+  if(entered !== CONFIG.TEACHER_PASSCODE){
+    alert('Incorrect passcode.');
+    return;
+  }
+  document.getElementById('td-gate').style.display = 'none';
+  document.getElementById('td-panel').style.display = 'block';
+  loadClassRecords();
+});
+document.getElementById('td-refresh').addEventListener('click', loadClassRecords);
+
+async function loadClassRecords(){
+  const summary = document.getElementById('td-summary');
+  const wrap = document.getElementById('td-table-wrap');
+  if(!classRecordConnected()){
+    summary.innerHTML = '<p class="td-warn">⚠️ No class record sheet connected yet. Follow the setup guide to link your Google Sheet, then every student check-in will show up here.</p>';
+    wrap.innerHTML = '';
+    return;
+  }
+  summary.innerHTML = '<p class="lb-empty">Loading records…</p>';
+  wrap.innerHTML = '';
+  try{
+    const res = await fetch(CONFIG.SHEET_WEBAPP_URL, { method: 'GET' });
+    const data = await res.json();
+    summary.innerHTML = '<p><b>' + data.length + '</b> student' + (data.length === 1 ? '' : 's') + ' logged in so far.</p>';
+    if(!data.length){
+      wrap.innerHTML = '<p class="lb-empty">No agents have checked in yet.</p>';
+      return;
+    }
+    const rows = data.map(r => {
+      const cert = (r.certificateIssued === true || r.certificateIssued === 'TRUE' || r.certificateIssued === 'Yes') ? '✅' : '—';
+      const seen = r.lastSeen ? new Date(r.lastSeen).toLocaleString() : '';
+      return '<tr><td>' + escapeHtml(String(r.name||'')) + '</td><td>' + (r.points||0) + '</td><td>' +
+        (r.quizScore||0) + '/' + (r.quizTotal||5) + '</td><td>' + (r.missionsDone||0) + '/' + (r.missionsTotal||5) +
+        '</td><td>' + cert + '</td><td>' + seen + '</td></tr>';
+    }).join('');
+    wrap.innerHTML = '<table class="lb-table"><thead><tr><th>Agent</th><th>Points</th><th>Quiz</th><th>Missions</th><th>Cert</th><th>Last Seen</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }catch(e){
+    summary.innerHTML = '<p class="td-warn">⚠️ Could not load records right now. Check your internet connection and try Refresh again.</p>';
+  }
+}
+
+/* =========================================================
+   RESET PROGRESS
+========================================================= */
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if(!confirm('Clear this device so the next student can check in? (Your teacher\'s saved class record is kept safe either way.)')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+});
+
+/* =========================================================
+   PRESENTATION MODE — 20 slide classroom deck
+========================================================= */
+const slides = [
+  { icon:'🔒', cat:'intro', eyebrow:'Slide 1 — Title', title:'TOP SECRET MISSION FILE', bullets:[
+      'CLASSIFIED FILE #007', 'SECRET AGENT SPY TRAINING', 'Mission: Master the Digital World', 'Agent Level: ROOKIE → PRO'
+    ], note:"Agents, eyes up! This file is CLASSIFIED, and it just unlocked for you. Today you are official Secret Agents in training, and I am your Mission Commander. Say hello to Agent Nova, Agent Blaze, and their tiny robot sidekick, Chip." },
+  { icon:'🎯', cat:'mission', eyebrow:'Slide 2 — Mission Briefing', title:'Your Mission Today', bullets:[
+      '1) Learn your Spy Gadgets (computer & phone)', '2) Create Unbreakable Secret Codes (passwords)',
+      '3) Spot sneaky Enemy Traps online', '4) Follow the Golden Spy Rules', '5) Pass the Final Mission Quiz and earn your certificate'
+    ], note:"Every good spy needs a mission briefing before the action starts. Here's what you'll master today. By the end, you'll be a full-blown Digital Spy Master." },
+  { icon:'💻', cat:'gadgets', eyebrow:'Slide 3 — Gadget HQ', title:'Your Spy Gadgets', bullets:[
+      'Your computer = your Spy Laptop', 'Your phone = your Secret Communicator',
+      'Lock screen password', 'Only trusted apps installed', 'Never left unlocked in public', 'Updated software = stronger shield'
+    ], note:"Every spy has gadgets. Lock it, update it, protect it — that's Gadget Rule Number One." },
+  { icon:'🔑', cat:'password', eyebrow:'Slide 4 — Password Power', title:'What Is A Secret Code?', bullets:[
+      'A password is your SECRET CODE', 'It protects your gadgets and accounts',
+      'Only YOU (and maybe your parents) should know it', 'A weak code = an open door for enemies'
+    ], note:"Think of your password like the code to a super-secret vault. If your code is weak, anyone can waltz right in. If it's strong, you become impossible to crack." },
+  { icon:'🥊', cat:'battle', eyebrow:'Slide 5 — Weak vs Strong', title:'Weak vs. Strong Passwords', bullets:[
+      'WEAK: 123456, password, yourname123, your birthday',
+      'STRONG: mix of BIG and small letters, numbers + symbols, 8-10+ characters, no real words or names',
+      'Example: Sky$Tiger72!'
+    ], note:"Weak passwords fall apart like cardboard. Strong passwords bounce hackers right off. Never use your name or birthday — that's the first thing a hacker tries." },
+  { icon:'🤐', cat:'secret', eyebrow:'Slide 6 — Keep It Secret', title:'Never Share Your Secret Code', bullets:[
+      'NEVER share your password with friends, strangers, or pop-ups asking you to "verify your account"',
+      'ONLY share with a trusted parent or guardian',
+      'If someone asks for your password = ENEMY TRAP'
+    ], note:"Real companies never ask for your password in a message. Only your parents get that trust — everyone else, zero trust." },
+  { icon:'🕸️', cat:'trap', eyebrow:'Slide 7 — Enemy Traps', title:'What Are Enemy Traps?', bullets:[
+      'Tricks bad people use online to steal info or get you to click bad links',
+      'Fake prize messages', '"You won a free phone!" pop-ups',
+      'Strangers pretending to be kids online', "Links that look real but aren't"
+    ], note:"Enemy traps don't always look scary — sometimes they hide behind a fun prize or a friendly message. Slow down, zoom in with your spy-vision, and spot the trap before you click." },
+  { icon:'🎮', cat:'game', eyebrow:'Slide 8 — Spot The Trap (Round 1)', title:'Which Message Is A Trap?', bullets:[
+      'A) "Grandma: Call me when you get home"',
+      'B) "CONGRATULATIONS!! You won a FREE iPhone!! Click NOW!!"',
+      "C) \"Teacher: Don't forget homework is due Friday\""
+    ], note:"It's B! Anything screaming FREE with a hundred exclamation points and CLICK NOW is basically wearing a neon sign that says I AM A TRAP." },
+  { icon:'🚨', cat:'game', eyebrow:'Slide 9 — Spot The Trap (Round 2)', title:'Safe Friend or Enemy Trap?', bullets:[
+      "A stranger online says: \"What's your school name and address? Let's be best friends!\"",
+      'Is this a Safe Friend or an Enemy Trap?'
+    ], note:"A real friend doesn't need your home address or school name right away, especially a stranger you've never met. This is a classic Enemy Trap — tell a trusted adult right away." },
+  { icon:'🏆', cat:'game', eyebrow:'Slide 10 — Class Game', title:'Trap or Treasure? (Class Game)', bullets:[
+      'Teacher shows messages or pop-ups on screen', 'Class shouts together: TREASURE (safe) or TRAP (danger)',
+      'Fastest correct answers earn Spy Points'
+    ], note:"Now it's the whole class's turn to play. I'll show a message, and everyone shouts together — trap or treasure? Fastest and loudest correct answers earn Spy Points!" },
+  { icon:'🎮', cat:'gaming', eyebrow:'Slide 11 — Gaming Rules', title:'Safe Gaming Rules', bullets:[
+      'Only play age-appropriate games', "Don't chat with strangers in-game",
+      'Never give your real name or location in chat', 'Tell an adult if someone is mean or weird online', 'Take breaks — even spies need rest'
+    ], note:"Gaming is awesome, but even in games, spies stay smart. Never share your real name or where you live. If anyone is mean or creepy, mute them and tell a trusted adult." },
+  { icon:'📺', cat:'video', eyebrow:'Slide 12 — Video Rules', title:'Safe Video & YouTube Rules', bullets:[
+      'Watch videos made for your age', 'Ask a parent before clicking new channels',
+      "Don't click random links in comments", 'Skip videos or ads that seem weird or scary', 'Never share personal info in comments'
+    ], note:"Videos are fun, but our spy brain stays switched on. Stick to videos made for your age, and if a comment or link looks strange, skip it like a true spy." },
+  { icon:'⭐', cat:'medal', eyebrow:'Slide 13 — Summary', title:'The Golden Spy Rules', bullets:[
+      '1) Keep your Secret Code strong and private', '2) Never share personal info with strangers',
+      '3) Think before you click — spot the Enemy Trap', '4) Tell a trusted adult if something feels wrong',
+      "5) Play, watch, and browse only what's right for your age"
+    ], note:"Memorize these Golden Rules — they are your shield against every Enemy Trap out there. Follow these, and you'll be an unstoppable Digital Spy." },
+  { icon:'🧠', cat:'quiz', eyebrow:'Slide 14 — Quiz 1', title:'Which Password Is Strongest?', bullets:[
+      'A) 123456', 'B) mydogname', 'C) Tig$er82!Zoo', 'D) password'
+    ], note:"The answer is C! Tig$er82!Zoo has capital letters, small letters, numbers, and a symbol — that's what makes it unbreakable." },
+  { icon:'🧠', cat:'quiz', eyebrow:'Slide 15 — Quiz 2', title:'A Stranger Asks For Your Address', bullets:[
+      'A) Tell them right away', 'B) Say NO and tell a trusted adult', 'C) Ask them why they want it', 'D) Give a fake address'
+    ], note:"The answer is B — say no, and tell a trusted adult immediately. This keeps you safe, even if it feels awkward." },
+  { icon:'🧠', cat:'quiz', eyebrow:'Slide 16 — Quiz 3', title:'"You WON a Free Console!" Pop-up', bullets:[
+      'A) Click immediately', 'B) Close it and tell an adult', 'C) Share it with all your friends', 'D) Enter your password to claim it'
+    ], note:"The answer is B — close the pop-up and tell a trusted adult. If it sounds too good to be true, it's a scam alert." },
+  { icon:'🧠', cat:'quiz', eyebrow:'Slide 17 — Final Question', title:'A Game Chat Makes You Uncomfortable', bullets:[
+      'A) Ignore it and keep playing', 'B) Reply angrily', 'C) Tell a trusted adult and leave the chat', 'D) Share your feelings with the stranger'
+    ], note:"The answer is C. You are never in trouble for saying something feels wrong." },
+  { icon:'🎉', cat:'trophy', eyebrow:'Slide 18 — Mission Complete', title:'Mission Complete!', bullets:[
+      'Spy Gadget Training ✔', 'Secret Code Mastery ✔', 'Enemy Trap Detection ✔', 'Golden Spy Rules ✔',
+      'You are now certified DIGITAL SPY AGENTS'
+    ], note:"You've completed every part of Digital Spy Training — gadgets, secret codes, spotting traps, and the golden rules. Give yourselves a huge round of applause!" },
+  { icon:'🏅', cat:'cert', eyebrow:'Slide 19 — Certificate', title:'Official Spy Certificate Award', bullets:[
+      'This certifies that [Agent Name] has completed Digital Spy Training',
+      'and is now a Certified Cyber-Safe Secret Agent', 'Signed: HQ Spy Command'
+    ], note:"It's time for the official ceremony. When I call your name, walk up and receive your Certified Digital Spy Agent certificate!" },
+  { icon:'📸', cat:'wave', eyebrow:'Slide 20 — Thank You', title:'Thank You, Agents!', bullets:[
+      'Real spies protect their secrets AND their friends', 'Stay smart. Stay safe. Stay sneaky-safe online!',
+      'Squad photo time!'
+    ], note:"Mission accomplished! Remember — a real spy always protects their secrets AND looks out for their friends too." },
+];
+
+let currentSlide = 0;
+const slideContent = document.getElementById('slide-content');
+const notesPanel = document.getElementById('notes-panel');
+const slideCounter = document.getElementById('slide-counter');
+const slideDotsWrap = document.getElementById('slide-dots');
+
+function buildDots(){
+  slideDotsWrap.innerHTML = slides.map((_, i) => '<span class="slide-dot" data-i="'+i+'"></span>').join('');
+}
+buildDots();
+slideDotsWrap.addEventListener('click', (e) => {
+  if(!e.target.matches('.slide-dot')) return;
+  currentSlide = parseInt(e.target.dataset.i);
+  renderSlide();
+});
+
+function slideVisualHTML(cat, icon){
+  switch(cat){
+    case 'intro':
+      return '<div class="slide-visual"><div class="vs-badge">'+icon+'</div></div>';
+    case 'mission':
+      return '<div class="slide-visual"><div class="vs-checklist"><span>💻</span><span>🔑</span><span>🕸️</span><span>⭐</span><span>🏅</span></div></div>';
+    case 'gadgets':
+    case 'gaming':
+    case 'video':
+      return '<div class="slide-visual"><div class="vs-shield-scene">'+icon+
+        '<span class="vs-orbiter">🐛</span><span class="vs-orbiter">👾</span><span class="vs-orbiter">🦠</span></div></div>';
+    case 'password':
+      return '<div class="slide-visual"><div class="vs-vault-scene"><span>🔒</span><span class="vs-key">🗝️</span></div></div>';
+    case 'battle':
+      return '<div class="slide-visual"><div class="vs-battle"><span class="vs-weak">🧱</span><span class="vs-versus">VS</span><span class="vs-strong">🛡️</span></div></div>';
+    case 'secret':
+      return '<div class="slide-visual"><div class="vs-secret"><span>🤐</span><span class="vs-wink">🔒</span></div></div>';
+    case 'trap':
+      return '<div class="slide-visual"><div class="vs-trap-scene"><span class="vs-ring"></span><span class="vs-web">🕸️</span><span class="vs-caught">🪰</span></div></div>';
+    case 'game':
+      return '<div class="slide-visual"><div class="vs-game-scene"><span class="vs-glow-green">🟢</span><span>🎮</span><span class="vs-glow-red">🔴</span></div></div>';
+    case 'medal':
+      return '<div class="slide-visual"><div class="vs-medal-scene">🏅<span class="vs-orbiter">⭐</span><span class="vs-orbiter">✨</span><span class="vs-orbiter">⭐</span></div></div>';
+    case 'quiz':
+      return '<div class="slide-visual"><div class="vs-brain-scene">🧠<span class="vs-q vs-q1">?</span><span class="vs-q vs-q2">?</span><span class="vs-q vs-q3">?</span></div></div>';
+    case 'trophy':
+      return '<div class="slide-visual"><div class="vs-trophy-scene">🏆<span class="vs-sparkle" style="top:-10px;left:-14px;">✨</span><span class="vs-sparkle" style="top:0;right:-18px; animation-delay:.4s;">⭐</span><span class="vs-sparkle" style="bottom:-6px;left:10px; animation-delay:.8s;">✨</span></div></div>';
+    case 'cert':
+      return '<div class="slide-visual"><div class="vs-cert-scene"><span class="vs-ribbon">🎗️</span><span>🏅</span></div></div>';
+    case 'wave':
+      return '<div class="slide-visual"><div class="vs-wave-scene"><span>👋</span><span>📸</span><span>🕶️</span></div></div>';
+    default:
+      return '<div class="slide-icon">'+icon+'</div>';
+  }
+}
+
+function renderSlide(){
+  const s = slides[currentSlide];
+  slideContent.classList.remove('slide-in');
+  slideContent.innerHTML =
+    slideVisualHTML(s.cat, s.icon) +
+    '<div class="slide-eyebrow">' + s.eyebrow + '</div>' +
+    '<h1 class="slide-title">' + s.title + '</h1>' +
+    '<ul class="slide-bullets">' + s.bullets.map((b,i) => '<li style="animation-delay:'+(i*0.08)+'s">'+b+'</li>').join('') + '</ul>';
+  // restart entry animation
+  void slideContent.offsetWidth;
+  slideContent.classList.add('slide-in');
+  notesPanel.textContent = '🗒️ TEACHER NOTES: ' + s.note;
+  slideCounter.textContent = (currentSlide+1) + ' / ' + slides.length;
+  [...slideDotsWrap.children].forEach((dot,i) => dot.classList.toggle('active', i===currentSlide));
+  sfx.click();
+}
+
+document.getElementById('pv-next').addEventListener('click', () => {
+  currentSlide = Math.min(slides.length-1, currentSlide+1);
+  renderSlide();
+});
+document.getElementById('pv-prev').addEventListener('click', () => {
+  currentSlide = Math.max(0, currentSlide-1);
+  renderSlide();
+});
+document.getElementById('pv-notes').addEventListener('click', () => {
+  notesPanel.classList.toggle('show');
+});
+document.getElementById('pv-fullscreen').addEventListener('click', () => {
+  const el = document.getElementById('presentation-view');
+  if(!document.fullscreenElement){ el.requestFullscreen && el.requestFullscreen(); }
+  else { document.exitFullscreen && document.exitFullscreen(); }
+});
+
+function enterPresentMode(){
+  document.getElementById('interactive-view').style.display = 'none';
+  document.getElementById('presentation-view').style.display = 'flex';
+  document.getElementById('btn-practice-mode').classList.remove('active');
+  document.getElementById('btn-present-mode').classList.add('active');
+  document.querySelector('nav').style.display = 'none';
+  renderSlide();
+}
+function exitPresentMode(){
+  document.getElementById('interactive-view').style.display = 'block';
+  document.getElementById('presentation-view').style.display = 'none';
+  document.querySelector('nav').style.display = 'flex';
+  document.getElementById('btn-present-mode').classList.remove('active');
+  document.getElementById('btn-practice-mode').classList.add('active');
+  if(document.fullscreenElement) document.exitFullscreen();
+}
+document.getElementById('btn-present-mode').addEventListener('click', enterPresentMode);
+document.getElementById('btn-present-mode-2').addEventListener('click', enterPresentMode);
+document.getElementById('btn-practice-mode').addEventListener('click', exitPresentMode);
+document.getElementById('pv-exit').addEventListener('click', exitPresentMode);
+
+document.addEventListener('keydown', (e) => {
+  if(document.getElementById('presentation-view').style.display !== 'flex') return;
+  if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); document.getElementById('pv-next').click(); }
+  if(e.key === 'ArrowLeft'){ document.getElementById('pv-prev').click(); }
+  if(e.key === 'Escape'){ exitPresentMode(); }
+  if(e.key === 'n' || e.key === 'N'){ notesPanel.classList.toggle('show'); }
+});
+
+/* =========================================================
+   INIT
+========================================================= */
+loadState();
+if(state.name){
+  studentNameInput.value = state.name;
+  document.getElementById('agent-name').value = state.name;
+  document.getElementById('welcome-msg').textContent = 'Welcome back, Agent ' + state.name + '! Points and progress restored.';
+}
+document.getElementById('spy-points').textContent = '⭐ ' + state.points + ' Spy Points';
+updateMissionCards();
+renderLeaderboard();
+updateScrollProgress();
+</script>
+
+</body>
+</html>
